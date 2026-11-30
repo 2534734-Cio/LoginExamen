@@ -12,14 +12,16 @@ application {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(jdkVersion = 21)
 }
+
 dependencies {
     implementation(ktorLibs.serialization.kotlinx.json)
     implementation(ktorLibs.server.contentNegotiation)
     implementation(ktorLibs.server.core)
     implementation(ktorLibs.server.netty)
     implementation(ktorLibs.server.resources)
+    implementation("io.ktor:ktor-server-cors")
     implementation(libs.logback.classic)
 
     testImplementation(kotlin("test"))
