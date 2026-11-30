@@ -21,6 +21,11 @@ kotlin {
 
     jvm()
 
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
+    }
+
     android {
         namespace = "com.example.login.shared"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -55,6 +60,9 @@ kotlin {
         }
         jvmMain.dependencies {
             implementation(libs.ktor.client.cio)
+        }
+        wasmJsMain.dependencies {
+            implementation("io.ktor:ktor-client-js:3.0.0")
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)

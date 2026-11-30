@@ -48,8 +48,10 @@ fun LoginScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Iniciar sesión Roberto Tolentino", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(24.dp))//Marco Roberto Tolentino Diaz
+        Text("Iniciar sesión", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(8.dp))
+        Text("Ernesto", style = MaterialTheme.typography.bodyLarge)
+        Spacer(Modifier.height(16.dp))
 
         OutlinedTextField(
             value = usuario,
@@ -68,6 +70,8 @@ fun LoginScreen(
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth()
         )
+        Spacer(Modifier.height(8.dp))
+        Text("Roberto", style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(12.dp))
 
         error?.let {
@@ -99,5 +103,7 @@ fun LoginScreen(
         TextButton(onClick = onProbarGps) {
             Text("Probar sensor GPS")
         }
+        Spacer(Modifier.height(4.dp))
+        Text("Fabricio", style = MaterialTheme.typography.bodyLarge)
     }
 }
